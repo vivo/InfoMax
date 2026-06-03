@@ -1,0 +1,83 @@
+{
+  "i": 0,
+  "j": 270932,
+  "strong_sim": 0.9094541072845459,
+  "weak_sim": 0.5998349189758301,
+  "matched_by": "semantic_bucket",
+  "meta_a": {
+    "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+    "line_index": 0,
+    "image_path": "/home/user/data/images/AIGC_Understanding/dataset/train_data/mmbench_image_quality_v3_data/images/brightness_en_4s_02042.jpg",
+    "img_id": "68f6108d-7c3b-451e-8eeb-ce864b8a74ec",
+    "struct_index": 0,
+    "struct": {
+      "层级语义信息": {
+        "类型主题": "历史文化",
+        "方向领域": "建筑与艺术",
+        "语义细类": "历史建筑细节展示",
+        "核心对象": [
+          "建筑顶部结构",
+          "雕塑浮雕",
+          "建筑文字铭文"
+        ],
+        "核心概念": [
+          "历史建筑艺术",
+          "文化象征意义",
+          "建筑细节美学"
+        ],
+        "功能或角色": "展示历史建筑的顶部细节，传达其文化与艺术价值",
+        "可区分关键信息": [
+          "建筑顶部的雕塑浮雕内容",
+          "建筑文字铭文的具体内容"
+        ],
+        "低价值表面信息": [
+          "图片分割方式",
+          "背景天空颜色",
+          "图片色调差异"
+        ]
+      }
+    },
+    "lang": "英文",
+    "strong_field_text": "历史文化 / 建筑与艺术",
+    "weak_field_text": "历史建筑细节展示 建筑顶部结构 雕塑浮雕 建筑文字铭文 历史建筑艺术 文化象征意义 建筑细节美学"
+  },
+  "meta_b": {
+    "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+    "line_index": 101374,
+    "image_path": "/home/user/data/images/wukong_image_data/3ba9a454-e367-454d-b10a-46970c925cb7.jpg",
+    "img_id": "fc5f6a85-83aa-411e-bd40-e8e5cd779eea",
+    "struct_index": 0,
+    "struct": {
+      "层级语义信息": {
+        "类型主题": "历史文化",
+        "方向领域": "历史文化/建筑",
+        "语义细类": "传统建筑与古镇风貌",
+        "核心对象": [
+          "传统建筑群",
+          "古塔",
+          "水道"
+        ],
+        "核心概念": [
+          "历史文化保护",
+          "传统建筑风格",
+          "古镇布局"
+        ],
+        "功能或角色": "展示传统古镇的建筑风貌与文化氛围",
+        "可区分关键信息": [
+          "建筑风格（如飞檐翘角、青瓦白墙）",
+          "古塔的建筑特征",
+          "水道与建筑的布局关系"
+        ],
+        "低价值表面信息": [
+          "图片的拍摄角度",
+          "天空的颜色",
+          "建筑的颜色细节"
+        ]
+      }
+    },
+    "lang": "中文",
+    "strong_field_text": "历史文化 / 历史文化/建筑",
+    "weak_field_text": "传统建筑与古镇风貌 传统建筑群 古塔 水道 历史文化保护 传统建筑风格 古镇布局"
+  },
+  "self_pair": false
+}

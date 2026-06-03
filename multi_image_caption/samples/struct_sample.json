@@ -1,0 +1,68 @@
+{
+  "category": "vqa",
+  "conversations": [
+    {
+      "from": "human",
+      "value": "<image>\n Which image is the second brightest? A.upper left B.lower right C.lower left D.upper right",
+      "id": "68f6108d-7c3b-451e-8eeb-ce864b8a74ec"
+    },
+    {
+      "from": "gpt",
+      "value": "A",
+      "id": "68f6108d-7c3b-451e-8eeb-ce864b8a74ec"
+    },
+    {
+      "from": "human",
+      "value": "<image>\n What is the difference between the maximum of Senegal and minimum of Norway?",
+      "id": "58c4c15e-4ec1-4659-a4b6-644a4a6cf5a3"
+    },
+    {
+      "from": "gpt",
+      "value": "11565634700.0",
+      "id": "58c4c15e-4ec1-4659-a4b6-644a4a6cf5a3"
+    }
+  ],
+  "data_name": "en_vqa_12",
+  "example": [
+    null,
+    "0015151515151500"
+  ],
+  "image_tokens": [
+    1372,
+    1764
+  ],
+  "images": [
+    {
+      "id": "68f6108d-7c3b-451e-8eeb-ce864b8a74ec",
+      "path": "/home/user/data/images/AIGC_Understanding/dataset/train_data/mmbench_image_quality_v3_data/images/brightness_en_4s_02042.jpg",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "id": "58c4c15e-4ec1-4659-a4b6-644a4a6cf5a3",
+      "path": "/home/user/data/images/AIGC_Understanding/dataset/train_data/mmc-instruction/nonarxiv/nonarxiv_images/137639.png",
+      "width": 1356,
+      "height": 700
+    }
+  ],
+  "source": "Cambrian10M",
+  "text_tokens": [
+    28,
+    33
+  ],
+  "total_tokens": 3197,
+  "language": {
+    "68f6108d-7c3b-451e-8eeb-ce864b8a74ec": "英文",
+    "58c4c15e-4ec1-4659-a4b6-644a4a6cf5a3": "英文"
+  },
+  "structs": [
+    {
+      "id": "68f6108d-7c3b-451e-8eeb-ce864b8a74ec",
+      "struct": "```json\n{\n  \"层级语义信息\": {\n    \"类型主题\": \"历史文化\",\n    \"方向领域\": \"建筑与艺术\",\n    \"语义细类\": \"历史建筑细节展示\",\n    \"核心对象\": [\"建筑顶部结构\", \"雕塑浮雕\", \"建筑文字铭文\"],\n    \"核心概念\": [\"历史建筑艺术\", \"文化象征意义\", \"建筑细节美学\"],\n    \"功能或角色\": \"展示历史建筑的顶部细节，传达其文化与艺术价值\",\n    \"可区分关键信息\": [\"建筑顶部的雕塑浮雕内容\", \"建筑文字铭文的具体内容\"],\n    \"低价值表面信息\": [\"图片分割方式\", \"背景天空颜色\", \"图片色调差异\"]\n  }\n}\n```"
+    },
+    {
+      "id": "58c4c15e-4ec1-4659-a4b6-644a4a6cf5a3",
+      "struct": "{\n  \"层级语义信息\": {\n    \"类型主题\": \"知识介绍/文档\",\n    \"方向领域\": \"商业经济\",\n    \"语义细类\": \"国际贸易与出口数据分析\",\n    \"核心对象\": [\"国家/地区（巴西、挪威、塞内加尔、西岸和加沙）\", \"年份（2003-2006）\", \"出口总额（以2005年美元为基准）\"],\n    \"核心概念\": [\"国际贸易规模\", \"国家/地区出口能力对比\", \"时间序列分析\"],\n    \"功能或角色\": \"展示不同国家/地区在特定年份的货物和服务出口总额，用于比较和分析国际贸易趋势\",\n    \"可区分关键信息\": [\"具体国家/地区\", \"年份\", \"出口总额的数值\"],\n    \"低价值表面信息\": [\"图表颜色（绿色、灰色、黄色、橙色）\", \"背景网格线样式\", \"具体数值的精确小数点\"]\n  }\n}"
+    }
+  ]
+}

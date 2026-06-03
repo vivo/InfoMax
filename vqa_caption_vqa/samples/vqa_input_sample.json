@@ -1,0 +1,38 @@
+{
+  "category": "vqa",
+  "conversations": [
+    {
+      "from": "human",
+      "id": "0c55dc5e-cd4d-4eb4-a6f8-f2951e536bed",
+      "value": "<image>\n该网页图片的主题思想是什么？"
+    },
+    {
+      "from": "gpt",
+      "id": "0c55dc5e-cd4d-4eb4-a6f8-f2951e536bed",
+      "value": "萧家坝电排站，萧家坝电排站是历史地名，1965年命名萧家坝电排站。\n地名含义\n因所在区域及其功能而得名。\n历史沿革\n1965年修建。，中文名:萧家坝电排站,罗马字母拼写:Xiāojiābàdiànpáizhàn,国家:中国,性质:历史地名"
+    }
+  ],
+  "data_name": "cated_id_11",
+  "example": [
+    "397069291020002b"
+  ],
+  "image_tokens": [
+    2548
+  ],
+  "images": [
+    {
+      "width": "1139",
+      "path": "/home/user/data/images/multimodal/baike_offline_screenshot/10a/10a1155d34fad0cf1bb17cc4e65979b9.png",
+      "id": "0c55dc5e-cd4d-4eb4-a6f8-f2951e536bed",
+      "height": "1581"
+    }
+  ],
+  "source": "html_draw",
+  "text_tokens": [
+    100
+  ],
+  "total_tokens": 2648,
+  "language": {
+    "0c55dc5e-cd4d-4eb4-a6f8-f2951e536bed": "中文"
+  }
+}

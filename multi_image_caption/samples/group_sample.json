@@ -1,0 +1,237 @@
+{
+  "group": [
+    0,
+    96206,
+    254289,
+    52211,
+    222894,
+    288876
+  ],
+  "size": 6,
+  "target_size": 6,
+  "is_singleton": false,
+  "meta": [
+    {
+      "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+      "line_index": 0,
+      "image_path": "/home/user/data/images/AIGC_Understanding/dataset/train_data/mmbench_image_quality_v3_data/images/brightness_en_4s_02042.jpg",
+      "img_id": "68f6108d-7c3b-451e-8eeb-ce864b8a74ec",
+      "struct_index": 0,
+      "struct": {
+        "层级语义信息": {
+          "类型主题": "历史文化",
+          "方向领域": "建筑与艺术",
+          "语义细类": "历史建筑细节展示",
+          "核心对象": [
+            "建筑顶部结构",
+            "雕塑浮雕",
+            "建筑文字铭文"
+          ],
+          "核心概念": [
+            "历史建筑艺术",
+            "文化象征意义",
+            "建筑细节美学"
+          ],
+          "功能或角色": "展示历史建筑的顶部细节，传达其文化与艺术价值",
+          "可区分关键信息": [
+            "建筑顶部的雕塑浮雕内容",
+            "建筑文字铭文的具体内容"
+          ],
+          "低价值表面信息": [
+            "图片分割方式",
+            "背景天空颜色",
+            "图片色调差异"
+          ]
+        }
+      },
+      "lang": "英文",
+      "strong_field_text": "历史文化 / 建筑与艺术",
+      "weak_field_text": "历史建筑细节展示 建筑顶部结构 雕塑浮雕 建筑文字铭文 历史建筑艺术 文化象征意义 建筑细节美学"
+    },
+    {
+      "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+      "line_index": 35991,
+      "image_path": "/home/user/data/images/multimodal/public_dataset/laion2B/laion2B-en-top-400M/raw/19818/6dc6dccc478e4bb6803d44525950a138.jpg",
+      "img_id": "20184502-b495-471c-b3f1-539d5bdd0bd4",
+      "struct_index": 1,
+      "struct": {
+        "层级语义信息": {
+          "类型主题": "历史文化",
+          "方向领域": "建筑与艺术",
+          "语义细类": "古典石雕家具",
+          "核心对象": [
+            "石雕长椅",
+            "狮子雕塑",
+            "石雕装饰"
+          ],
+          "核心概念": [
+            "古典艺术风格",
+            "石雕工艺",
+            "园林装饰"
+          ],
+          "功能或角色": "展示古典石雕家具的艺术价值与装饰功能",
+          "可区分关键信息": [
+            "狮子雕塑的细节",
+            "石雕长椅的雕刻图案",
+            "石材的纹理"
+          ],
+          "低价值表面信息": [
+            "图片的拍摄角度",
+            "背景建筑的样式",
+            "文字水印"
+          ]
+        }
+      },
+      "lang": "英文",
+      "strong_field_text": "历史文化 / 建筑与艺术",
+      "weak_field_text": "古典石雕家具 石雕长椅 狮子雕塑 石雕装饰 古典艺术风格 石雕工艺 园林装饰"
+    },
+    {
+      "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+      "line_index": 95190,
+      "image_path": "/home/user/data/images/aigc/text_image_data/img_laion_600m/part-00122-2256f782-126f-4dc6-b9c6-e6757637749d-c000/30efc859cf224c87d74d06134ded552e.jpg",
+      "img_id": "cbafb42f-c4cc-4208-a20d-a52976dc33b5",
+      "struct_index": 1,
+      "struct": {
+        "层级语义信息": {
+          "类型主题": "历史文化",
+          "方向领域": "建筑与艺术",
+          "语义细类": "传统木门装饰与工艺",
+          "核心对象": [
+            "木质门",
+            "铁艺装饰"
+          ],
+          "核心概念": [
+            "传统工艺",
+            "装饰美学",
+            "防护功能"
+          ],
+          "功能或角色": "展示传统木门的装饰工艺与文化内涵",
+          "可区分关键信息": [
+            "木质纹理",
+            "铁艺图案",
+            "装饰布局"
+          ],
+          "低价值表面信息": [
+            "颜色深浅",
+            "拍摄角度",
+            "背景环境"
+          ]
+        }
+      },
+      "lang": "英文",
+      "strong_field_text": "历史文化 / 建筑与艺术",
+      "weak_field_text": "传统木门装饰与工艺 木质门 铁艺装饰 传统工艺 装饰美学 防护功能"
+    },
+    {
+      "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+      "line_index": 19494,
+      "image_path": "/home/user/data/images/multimodal/public_dataset/datacomp/datacomp_1b_top_400M/raw/33503/23d7e2a8fe8d4b8586e395236d1dcd1b.jpg",
+      "img_id": "23d7e2a8fe8d4b8586e395236d1dcd1b",
+      "struct_index": 1,
+      "struct": {
+        "层级语义信息": {
+          "类型主题": "历史文化",
+          "方向领域": "建筑与艺术",
+          "语义细类": "著名历史建筑",
+          "核心对象": [
+            "圣马可大教堂",
+            "广场",
+            "游客"
+          ],
+          "核心概念": [
+            "宗教建筑",
+            "历史文化遗产",
+            "旅游景点"
+          ],
+          "功能或角色": "展示一座具有重要历史和文化价值的宗教建筑及其周边环境",
+          "可区分关键信息": [
+            "建筑风格（拜占庭式）",
+            "建筑细节（马赛克装饰、穹顶、钟楼）",
+            "游客活动"
+          ],
+          "低价值表面信息": [
+            "天气状况（多云）",
+            "具体拍摄角度",
+            "文字水印（JoyDellaVita.com）"
+          ]
+        }
+      },
+      "lang": "英文",
+      "strong_field_text": "历史文化 / 建筑与艺术",
+      "weak_field_text": "著名历史建筑 圣马可大教堂 广场 游客 宗教建筑 历史文化遗产 旅游景点"
+    },
+    {
+      "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+      "line_index": 83438,
+      "image_path": "/home/user/data/images/multimodal/spider/bj_spider/raw/42167/a313c2986d824afa5b3dd48eddb09cae",
+      "img_id": "6a160fdb-fce1-4c0d-93b2-8771d57e7437",
+      "struct_index": 3,
+      "struct": {
+        "层级语义信息": {
+          "类型主题": "历史文化",
+          "方向领域": "建筑与艺术",
+          "语义细类": "宗教建筑与哥特式风格",
+          "核心对象": [
+            "教堂建筑",
+            "玫瑰窗"
+          ],
+          "核心概念": [
+            "宗教建筑美学",
+            "哥特式建筑风格"
+          ],
+          "功能或角色": "展示宗教建筑的美学与历史价值",
+          "可区分关键信息": [
+            "建筑的细节特征（如玫瑰窗、拱门）",
+            "建筑风格（哥特式）"
+          ],
+          "低价值表面信息": [
+            "拍摄角度",
+            "背景天空的颜色",
+            "树木的细节"
+          ]
+        }
+      },
+      "lang": "中文",
+      "strong_field_text": "历史文化 / 建筑与艺术",
+      "weak_field_text": "宗教建筑与哥特式风格 教堂建筑 玫瑰窗 宗教建筑美学 哥特式建筑风格"
+    },
+    {
+      "jsonl_path": "/home/user/workspace/data/caption_to_vqa_20260109/100B/struct/0.jsonl",
+      "line_index": 108094,
+      "image_path": "/home/user/data/images/multimodal/public_dataset/datacomp/datacomp_1b_top_400M/raw/12164/86b2ae272a2b4711a3ba77cd0a63772e.jpg",
+      "img_id": "86b2ae272a2b4711a3ba77cd0a63772e",
+      "struct_index": 2,
+      "struct": {
+        "层级语义信息": {
+          "类型主题": "历史文化",
+          "方向领域": "建筑与艺术",
+          "语义细类": "哥特式建筑细节",
+          "核心对象": [
+            "林肯大教堂",
+            "教堂唱诗班东侧窗户"
+          ],
+          "核心概念": [
+            "哥特式建筑风格",
+            "玫瑰窗",
+            "垂直线条与几何图案"
+          ],
+          "功能或角色": "展示林肯大教堂唱诗班东侧窗户的建筑细节与艺术特征",
+          "可区分关键信息": [
+            "玫瑰窗的几何图案",
+            "垂直线条的窗户设计",
+            "林肯大教堂的特定位置"
+          ],
+          "低价值表面信息": [
+            "图片的黑白线条风格",
+            "背景的砖墙纹理",
+            "文字标注的字体样式"
+          ]
+        }
+      },
+      "lang": "英文",
+      "strong_field_text": "历史文化 / 建筑与艺术",
+      "weak_field_text": "哥特式建筑细节 林肯大教堂 教堂唱诗班东侧窗户 哥特式建筑风格 玫瑰窗 垂直线条与几何图案"
+    }
+  ]
+}
