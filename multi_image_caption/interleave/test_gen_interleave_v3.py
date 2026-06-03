@@ -245,18 +245,6 @@ def extract_low_value_info_from_meta_list(meta_list):
     return list(dict.fromkeys(low))
 
 
-def disk_mapping(path):
-    new_path = (
-        path.replace("/home/user/data/images", "/home/user/data/public_data")
-        .replace("/storage_c/", "/storage_c/")
-        .replace("/storage_d/", "/storage_d/")
-        .replace("/storage_e/", "/storage_e/")
-        .replace("/storage_f/", "/storage_f/")
-        .replace("/storage_g/", "/storage_g/")
-        .replace("/storage_h/", "/storage_h/")
-    )
-    return new_path
-
 def infer_group_lang(meta_list):
     langs = [m.get("lang", "中文") for m in meta_list]
     return max(set(langs), key=langs.count)
@@ -273,7 +261,7 @@ def gen_interleave_batch_group(generator, batch_inputs):
 
         img_paths = []
         for m in meta_list:
-            p = disk_mapping(m["image_path"])
+            p = m["image_path"]
             if not os.path.exists(p):
                 break
             img_paths.append(p)

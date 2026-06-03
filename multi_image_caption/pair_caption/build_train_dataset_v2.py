@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import random
@@ -17,36 +18,14 @@ Image.MAX_IMAGE_PIXELS = None
 class BuildDataset:
     "将构造的pair-caption数据格式规范化、function_stack拼接、多进程替换baseline中的vqa、caption数据"
     
-    def __init__(self):
-        self.input_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset/40B_pt_baseline/shard_dir"
-        # self.input_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset/50B_2_pt_baseline/shard_dir"
-        self.caption_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/pair_caption"  # 与baseline数据对应，40B_pt_baseline：前40个文件, 50B_2_pt_baseline:后50个，10B_fd_baseline: 40-59
-        self.train_caption_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/pair_caption_train"
-        se.output_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset/40B_pt_pair/shard_dir"
-        # self.output_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset/50B_2_pt_pair/shard_dir"
+    def __init__(self, input_root, caption_root, train_caption_root, output_root):
+        self.input_root = input_root
+        self.caption_root = caption_root
+        self.train_caption_root = train_caption_root
+        self.output_root = output_root
 
         os.makedirs(self.train_caption_root, exist_ok=True)
         os.makedirs(self.output_root, exist_ok=True)
-
-        # 图片尺寸缓存 (Manager.dict 支持多进程共享)
-        # self.manager = Manager()
-        # self.image_size_cache = self.manager.dict()
-        # self.image_size_cache = {}
-
-    def path_replace(self, path):
-        return path.replace("/storage_a/", "/storage_b/")
-
-    def disk_mapping(self, path):
-        new_path = (
-            path.replace("/home/user/data/images", "/home/user/data/public_data")
-            .replace("/storage_c/", "/storage_c/")
-            .replace("/storage_d/", "/storage_d/")
-            .replace("/storage_e/", "/storage_e/")
-            .replace("/storage_f/", "/storage_f/")
-            .replace("/storage_g/", "/storage_g/")
-            .replace("/storage_h/", "/storage_h/")
-        )
-        return new_path
 
     # ====================== 多进程处理单个文件 ======================
     def process_caption_file(self, file):
@@ -66,27 +45,6 @@ class BuildDataset:
                 if not line.strip():
                     continue
                 d = json.loads(line)
-
-                # #-----------------------------------------
-                # vqa_path_a = d['meta_a']['jsonl_path']
-                # vqa_index_a = d['meta_a']['line_index']
-                # vqa_struct_index_a = d['meta_a']['struct_index']
-                # with open(self.path_replace(vqa_path_a), "r", encoding="utf-8") as fq:
-                #     for i, l in enumerate(fq):
-                #         if i == vqa_index_a:
-                #             vqa_d_a = json.loads(l)
-                #             print(f"vqa_d_a:{vqa_d_a}")
-                #             break
-                # vqa_path_b = d['meta_b']['jsonl_path']
-                # vqa_index_b = d['meta_b']['line_index']
-                # vqa_struct_index_b = d['meta_b']['struct_index']
-                # with open(self.path_replace(vqa_path_b), "r", encoding="utf-8") as fq:
-                #     for i, l in enumerate(fq):
-                #         if i == vqa_index_b:
-                #             vqa_d_b = json.loads(l)
-                #             print(f"vqa_d_b:{vqa_d_b}")
-                #             break
-                # #-----------------------------------------
 
                 row = self.build_caption_row(d)
                 batch_rows.append(row)
@@ -120,33 +78,6 @@ class BuildDataset:
                 batch_rows.clear()
 
         return file, total_rows, total_written
-
-                # # print(f"d: {d}")
-                # vqa_path_a = d['meta_a']['jsonl_path']
-                # vqa_index_a = d['meta_a']['line_index']
-                # vqa_struct_index_a = d['meta_a']['struct_index']
-                # with open(self.path_replace(vqa_path_a), "r", encoding="utf-8") as fq:
-                #     for i, l in enumerate(fq):
-                #         if i == vqa_index_a:
-                #             vqa_d_a = json.loads(l)
-                #             print(f"vqa_d_a:{vqa_d_a}")
-                #             break
-                # vqa_path_b = d['meta_b']['jsonl_path']
-                # vqa_index_b = d['meta_b']['line_index']
-                # vqa_struct_index_b = d['meta_b']['struct_index']
-                # with open(self.path_replace(vqa_path_b), "r", encoding="utf-8") as fq:
-                #     for i, l in enumerate(fq):
-                #         if i == vqa_index_b:
-                #             vqa_d_b = json.loads(l)
-                #             print(f"vqa_d_b:{vqa_d_b}")
-                #             break
-                
-                # if d['self_pair']:   
-                #     new_caption_d = self._caption_signle(d, vqa_d_a, vqa_struct_index_a)
-                # else:  # 只处理为False的
-                #     new_caption_d = self._caption_pair(d, vqa_d_a, vqa_d_b, vqa_struct_index_a, vqa_struct_index_b)
-                # # print(f"new_caption_d:{new_caption_d}")
-                # new_data.append(new_caption_d)
 
     # ====================== 构建 caption 数据 (多进程) ======================
     def build_caption_data(self):
@@ -282,7 +213,7 @@ class BuildDataset:
 
         # 尝试用 PIL 获取
         try:
-            with Image.open(self.disk_mapping(image_path)) as img:
+            with Image.open(image_path) as img:
                 size = img.size
         except (UnidentifiedImageError, OSError, ValueError):
             # fallback: 从 vqa jsonl 获取
@@ -326,7 +257,6 @@ class BuildDataset:
 
     # ====================== vqa 获取尺寸 ======================
     def get_size_from_vqa(self, jsonl_path, line_index, struct_index, img_id):
-        jsonl_path = self.path_replace(jsonl_path)
         try:
             with open(jsonl_path, "r", encoding="utf-8") as f:
                 for i, line in enumerate(f):
@@ -366,8 +296,20 @@ def format_duration(seconds):
 
 # ====================== 主程序 ======================
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Build pair caption training dataset.")
+    parser.add_argument("--input-root", required=True, help="Baseline shard_dir input root.")
+    parser.add_argument("--caption-root", required=True, help="Pair-caption jsonl input root.")
+    parser.add_argument("--train-caption-root", required=True, help="Intermediate processed caption output dir.")
+    parser.add_argument("--output-root", required=True, help="Final training shard_dir output root.")
+    args = parser.parse_args()
+
     start = time.time()
-    builder = BuildDataset()
+    builder = BuildDataset(
+        input_root=args.input_root,
+        caption_root=args.caption_root,
+        train_caption_root=args.train_caption_root,
+        output_root=args.output_root,
+    )
     print("开始处理 caption 数据（多进程）")
     builder.build_caption_data()
     print("开始构建训练集")

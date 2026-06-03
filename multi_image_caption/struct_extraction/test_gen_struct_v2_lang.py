@@ -142,18 +142,6 @@ class StructGenerator:
             text_prompt = zh_prompt_v7
         return text_prompt
 
-def disk_mapping(path):
-    new_path = (
-        path.replace("/home/user/data/images", "/home/user/data/public_data")
-        .replace("/storage_c/", "/storage_c/")
-        .replace("/storage_d/", "/storage_d/")
-        .replace("/storage_e/", "/storage_e/")
-        .replace("/storage_f/", "/storage_f/")
-        .replace("/storage_g/", "/storage_g/")
-        .replace("/storage_h/", "/storage_h/")
-    )
-    return new_path
-
 def gen_struct_batch(generator, batch_inputs):
     """
     使用「索引绑定」而不是 img_id 对齐，保证不漏、不乱
@@ -167,7 +155,7 @@ def gen_struct_batch(generator, batch_inputs):
         img_pos = item["img_pos"]   
         img = item["img"]
         img_id = img["id"]
-        img_path = disk_mapping(img["path"])
+        img_path = img["path"]
         lang = item.get("lang", "中文")
 
         # === 1. 先给 results 占位（非常关键）===

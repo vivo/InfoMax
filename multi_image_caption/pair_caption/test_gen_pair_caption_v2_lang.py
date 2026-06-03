@@ -337,18 +337,6 @@ def extract_low_value_info(meta):
     except Exception:
         return []
 
-def disk_mapping(path):
-    new_path = (
-        path.replace("/home/user/data/images", "/home/user/data/public_data")
-        .replace("/storage_c/", "/storage_c/")
-        .replace("/storage_d/", "/storage_d/")
-        .replace("/storage_e/", "/storage_e/")
-        .replace("/storage_f/", "/storage_f/")
-        .replace("/storage_g/", "/storage_g/")
-        .replace("/storage_h/", "/storage_h/")
-    )
-    return new_path
-
 # =========================
 # pair batch 推理
 # =========================
@@ -370,8 +358,8 @@ def gen_caption_batch_pair(generator, batch_inputs):
             "caption": ""
         })
 
-        img_a = disk_mapping(meta_a["image_path"])
-        img_b = disk_mapping(meta_b["image_path"])
+        img_a = meta_a["image_path"]
+        img_b = meta_b["image_path"]
 
         if not os.path.exists(img_a):
             print(f"[跳过] 图片不存在 path={img_a}")

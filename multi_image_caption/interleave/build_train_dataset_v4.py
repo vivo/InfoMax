@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import random
@@ -18,135 +19,15 @@ from concurrent.futures import ThreadPoolExecutor
 class BuildDataset:
     "将构造的interleave数据格式规范化、function_stack拼接、多进程替换baseline中的vqa、caption数据"
     
-    def __init__(self):
-        self.input_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset_interleave/40B_pt_baseline/shard_dir"  # baseline数据集
-        self.interleave_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/interleave"   # interleave数据
-        self.interleave_root_inter = "/home/user/workspace/data/caption_to_vqa_20260109/100B/interleave_inter" 
-        self.train_interleave_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/interleave_train"   # 拼接后的interleave数据
-        self.output_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset_interleave/40B_pt_interleave/shard_dir"  # 替换后的训练数据集
+    def __init__(self, input_root, interleave_root, interleave_root_inter, train_interleave_root, output_root):
+        self.input_root = input_root
+        self.interleave_root = interleave_root
+        self.interleave_root_inter = interleave_root_inter
+        self.train_interleave_root = train_interleave_root
+        self.output_root = output_root
 
         os.makedirs(self.train_interleave_root, exist_ok=True)
         os.makedirs(self.interleave_root, exist_ok=True)
-
-        # 图片尺寸缓存 (Manager.dict 支持多进程共享)
-        # self.manager = Manager()
-        # self.image_size_cache = self.manager.dict()
-        # self.image_size_cache = {}
-
-    def path_replace(self, path):
-        return path.replace("/storage_a/", "/storage_b/")
-
-    def disk_mapping(self, path):
-        new_path = (
-            path.replace("/home/user/data/images", "/home/user/data/public_data")
-            .replace("/storage_c/", "/storage_c/")
-            .replace("/storage_d/", "/storage_d/")
-            .replace("/storage_e/", "/storage_e/")
-            .replace("/storage_f/", "/storage_f/")
-            .replace("/storage_g/", "/storage_g/")
-            .replace("/storage_h/", "/storage_h/")
-        )
-        return new_path
-
-    # ====================== 多进程处理单个文件 ======================
-    # def process_interleave_file(self, file):
-    #     file_path = os.path.join(self.interleave_root, file)
-    #     new_file_path = os.path.join(self.train_interleave_root, file)
-
-    #     batch_rows = []
-    #     total_rows = 0
-    #     total_written = 0
-    #     bs = 5000
-    #     printed_once = False
-    #     # print(f"正在处理{file_path}")
-    #     with open(file_path, "r", encoding="utf-8") as fr, open(new_file_path, "w", encoding="utf-8") as fw:
-    #         for idx, line in enumerate(fr):
-    #             # if idx > 50:    # deubg
-    #             #     break
-    #             if not line.strip():
-    #                 continue
-    #             d = json.loads(line)
-
-    #             # #-----------------------------------------
-    #             # vqa_path_a = d['meta_a']['jsonl_path']
-    #             # vqa_index_a = d['meta_a']['line_index']
-    #             # vqa_struct_index_a = d['meta_a']['struct_index']
-    #             # with open(self.path_replace(vqa_path_a), "r", encoding="utf-8") as fq:
-    #             #     for i, l in enumerate(fq):
-    #             #         if i == vqa_index_a:
-    #             #             vqa_d_a = json.loads(l)
-    #             #             print(f"vqa_d_a:{vqa_d_a}")
-    #             #             break
-    #             # vqa_path_b = d['meta_b']['jsonl_path']
-    #             # vqa_index_b = d['meta_b']['line_index']
-    #             # vqa_struct_index_b = d['meta_b']['struct_index']
-    #             # with open(self.path_replace(vqa_path_b), "r", encoding="utf-8") as fq:
-    #             #     for i, l in enumerate(fq):
-    #             #         if i == vqa_index_b:
-    #             #             vqa_d_b = json.loads(l)
-    #             #             print(f"vqa_d_b:{vqa_d_b}")
-    #             #             break
-    #             # #-----------------------------------------
-
-    #             row = self.build_interleave_row(d)
-    #             batch_rows.append(row)
-    #             total_rows += 1
-
-    #             if total_rows <= 3:
-    #                 print(f"{file}sample row:", row)
-
-    #             # 满一个 batch，立刻 stack + 写盘
-    #             if len(batch_rows) >= bs:
-    #                 stacked = function_stack(batch_rows)    # function_stack函数支持多图row
-    #                 for item in stacked:
-    #                     item["total_tokens"] = int(sum(item.get("image_tokens", [])) + sum(item.get("text_tokens", [])))
-
-    #                 if not printed_once:
-    #                     print(f"{file}stacked sample:", stacked[:3])
-    #                     printed_once = True
-
-    #                 for item in stacked:
-    #                     fw.write(json.dumps(item, ensure_ascii=False) + "\n")
-    #                 fw.flush()
-    #                 total_written += len(stacked)
-    #                 batch_rows.clear()
-
-    #         # 写最后一批不满 bs 的
-    #         if batch_rows:
-    #             stacked = function_stack(batch_rows)
-    #             for item in stacked:
-    #                 fw.write(json.dumps(item, ensure_ascii=False) + "\n")
-    #             total_written += len(stacked)
-    #             batch_rows.clear()
-
-    #     return file, total_rows, total_written
-
-    #             # # print(f"d: {d}")
-    #             # vqa_path_a = d['meta_a']['jsonl_path']
-    #             # vqa_index_a = d['meta_a']['line_index']
-    #             # vqa_struct_index_a = d['meta_a']['struct_index']
-    #             # with open(self.path_replace(vqa_path_a), "r", encoding="utf-8") as fq:
-    #             #     for i, l in enumerate(fq):
-    #             #         if i == vqa_index_a:
-    #             #             vqa_d_a = json.loads(l)
-    #             #             print(f"vqa_d_a:{vqa_d_a}")
-    #             #             break
-    #             # vqa_path_b = d['meta_b']['jsonl_path']
-    #             # vqa_index_b = d['meta_b']['line_index']
-    #             # vqa_struct_index_b = d['meta_b']['struct_index']
-    #             # with open(self.path_replace(vqa_path_b), "r", encoding="utf-8") as fq:
-    #             #     for i, l in enumerate(fq):
-    #             #         if i == vqa_index_b:
-    #             #             vqa_d_b = json.loads(l)
-    #             #             print(f"vqa_d_b:{vqa_d_b}")
-    #             #             break
-                
-    #             # if d['self_pair']:   
-    #             #     new_interleave_d = self._interleave_signle(d, vqa_d_a, vqa_struct_index_a)
-    #             # else:  # 只处理为False的
-    #             #     new_interleave_d = self._cinterleave_pair(d, vqa_d_a, vqa_d_b, vqa_struct_index_a, vqa_struct_index_b)
-    #             # # print(f"new_interleave_d:{new_interleave_d}")
-    #             # new_data.append(new_interleave_d)
 
     # ====================== 多进程占位符预处理 ======================
     def process_single_interleave_file(self, file):
@@ -588,7 +469,7 @@ class BuildDataset:
 
         # 尝试用 PIL 获取
         try:
-            with Image.open(self.disk_mapping(image_path)) as img:
+            with Image.open(image_path) as img:
                 size = img.size
         except (UnidentifiedImageError, OSError, ValueError):
             # fallback: 从 vqa jsonl 获取
@@ -632,7 +513,6 @@ class BuildDataset:
 
     # ====================== vqa 获取尺寸 ======================
     def get_size_from_vqa(self, jsonl_path, line_index, struct_index, img_id):
-        jsonl_path = self.path_replace(jsonl_path)
         try:
             with open(jsonl_path, "r", encoding="utf-8") as f:
                 for i, line in enumerate(f):
@@ -672,15 +552,33 @@ def format_duration(seconds):
 
 # ====================== 主程序 ======================
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Build interleave training dataset.")
+    parser.add_argument("--input-root", required=True, help="Baseline shard_dir input root.")
+    parser.add_argument("--interleave-root", required=True, help="Raw interleave jsonl input root.")
+    parser.add_argument("--interleave-root-inter", required=True, help="Intermediate interleave dir (placeholder preprocess).")
+    parser.add_argument("--train-interleave-root", required=True, help="Stacked interleave training dir.")
+    parser.add_argument("--output-root", required=True, help="Final training shard_dir output root.")
+    parser.add_argument("--preprocess", action="store_true", help="Run placeholder preprocess step.")
+    parser.add_argument("--build-interleave", action="store_true", help="Run interleave stacked build step.")
+    parser.add_argument("--build-train", action="store_true", help="Run final training-set build step.")
+    args = parser.parse_args()
+
     start = time.time()
-    builder = BuildDataset()
+    builder = BuildDataset(
+        input_root=args.input_root,
+        interleave_root=args.interleave_root,
+        interleave_root_inter=args.interleave_root_inter,
+        train_interleave_root=args.train_interleave_root,
+        output_root=args.output_root,
+    )
 
-    # print("Step1: 预处理占位符（多进程）")
-    # builder.preprocess_interleave_files()
-
-    # print("Step2: 构建 interleave stacked 数据")
-    # builder.build_interleave_data()
-
-    print("Step3: 构建训练集")
-    builder.build_train_dataset()
+    if args.preprocess:
+        print("Step1: 预处理占位符（多进程）")
+        builder.preprocess_interleave_files()
+    if args.build_interleave:
+        print("Step2: 构建 interleave stacked 数据")
+        builder.build_interleave_data()
+    if args.build_train or not (args.preprocess or args.build_interleave):
+        print("Step3: 构建训练集")
+        builder.build_train_dataset()
     print(f"完成, 用时 {format_duration(time.time()-start)}")

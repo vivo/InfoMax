@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import random
@@ -17,34 +18,14 @@ Image.MAX_IMAGE_PIXELS = None
 class BuildDataset:
     "将构造的pair-caption数据格式规范化、function_stack拼接、多进程替换baseline中的vqa、caption数据"
     
-    def __init__(self):
-        self.input_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset_20260303/100B_baseline/shard_dir"
-        self.caption_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/pair_caption_train_split_vqa_0303/pairs_caption_train_split_add_vqa"
-        self.train_caption_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/pair_caption_train_split_vqa_0303/pairs_caption_train_split_add_vqa_train"
-        self.output_root = "/home/user/workspace/data/caption_to_vqa_20260109/100B/train_dataset_20260303/100B_pair_only_caption/shard_dir"
+    def __init__(self, input_root, caption_root, train_caption_root, output_root):
+        self.input_root = input_root
+        self.caption_root = caption_root
+        self.train_caption_root = train_caption_root
+        self.output_root = output_root
 
         os.makedirs(self.train_caption_root, exist_ok=True)
         os.makedirs(self.output_root, exist_ok=True)
-
-        # 图片尺寸缓存 (Manager.dict 支持多进程共享)
-        # self.manager = Manager()
-        # self.image_size_cache = self.manager.dict()
-        # self.image_size_cache = {}
-
-    def path_replace(self, path):
-        return path.replace("/storage_a/", "/storage_b/")
-
-    def disk_mapping(self, path):
-        new_path = (
-            path.replace("/home/user/data/images", "/home/user/data/public_data")
-            .replace("/storage_c/", "/storage_c/")
-            .replace("/storage_d/", "/storage_d/")
-            .replace("/storage_e/", "/storage_e/")
-            .replace("/storage_f/", "/storage_f/")
-            .replace("/storage_g/", "/storage_g/")
-            .replace("/storage_h/", "/storage_h/")
-        )
-        return new_path
 
     # ====================== 多进程处理单个文件 ======================
     def process_caption_file(self, file):
@@ -283,8 +264,20 @@ def format_duration(seconds):
 
 # ====================== 主程序 ======================
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Build pair-only caption training dataset.")
+    parser.add_argument("--input-root", required=True, help="Baseline shard_dir input root.")
+    parser.add_argument("--caption-root", required=True, help="Pair-caption jsonl input root.")
+    parser.add_argument("--train-caption-root", required=True, help="Intermediate processed caption output dir.")
+    parser.add_argument("--output-root", required=True, help="Final training shard_dir output root.")
+    args = parser.parse_args()
+
     start = time.time()
-    builder = BuildDataset()
+    builder = BuildDataset(
+        input_root=args.input_root,
+        caption_root=args.caption_root,
+        train_caption_root=args.train_caption_root,
+        output_root=args.output_root,
+    )
     print("开始处理 caption 数据（多进程）")
     builder.build_caption_data()
     print("开始构建训练集")

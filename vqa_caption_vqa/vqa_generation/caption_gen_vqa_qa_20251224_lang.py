@@ -394,7 +394,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     main(
-        model_name="Qwen2.5-32B-Instruct",  # Qwen3-30B-A3B-Instruct-2507
+        model_name="Qwen/Qwen2.5-32B-Instruct",
         caption_path=args.caption_path,
         save_path=args.save_path,
         batch_size=2048,

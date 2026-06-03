@@ -78,7 +78,6 @@
 ```
 opensource/
 ├── README.md                          # 本文档（项目概述）
-├── geyue.md                           # 全部实验记录汇总
 ├── vqa_caption_vqa/              # 实验1：VQA→Caption→VQA
 │   ├── README.md
 │   ├── caption_generation/            # VLM生成Caption
